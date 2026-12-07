@@ -15,6 +15,7 @@
     "test:interactions": "node scripts/review-interactions.mjs",
     "test:a11y": "node scripts/review-accessibility.mjs",
     "test:mobile": "node scripts/review-mobile.mjs",
+    "test:lighting": "node scripts/review-lighting.mjs",
     "format": "prettier --write app components data lib tests scripts README.md"
   },
   "keywords": [],

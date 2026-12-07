@@ -3,7 +3,6 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Property } from "@/data/properties";
-import Wordmark from "@/components/ui/Wordmark";
 import { HomeLink } from "@/components/animations/RouteTransitions";
 import PropertyTour from "./PropertyTour";
 export default function HomeDiscovery({ homes }: { homes: Property[] }) {
@@ -24,7 +23,7 @@ export default function HomeDiscovery({ homes }: { homes: Property[] }) {
     <>
       <section id="homes" className="home-collection">
         <div className="collection-heading page-gutter">
-          <span className="chapter">03 / FIND YOUR SUKOON</span>
+          <span className="chapter">03 / OUR HOMES</span>
           <div>
             <h2>
               A place to call <em>your own.</em>
@@ -89,7 +88,7 @@ export default function HomeDiscovery({ homes }: { homes: Property[] }) {
                   src={p.livingRoomImages[0] || p.exteriorImage}
                   alt={`${p.name}: ${p.demonstration ? "illustrative interior inspiration" : "living space"}`}
                   fill
-                  sizes="(max-width: 760px) 80vh, 73vw"
+                  sizes="(max-width: 800px) 86vw, 73vw"
                 />
                 <span className="photo-whisper">Take a look inside ↗</span>
               </HomeLink>
@@ -108,7 +107,11 @@ export default function HomeDiscovery({ homes }: { homes: Property[] }) {
                 <span className="sr-only">Preview the rooms of {p.name}. </span>
                 <span className="key-ring" />
                 <span className="tag-number">0{i + 1}</span>
-                <Wordmark variant="tag" />
+                <span className="tag-home">
+                  A place
+                  <br />
+                  of your own.
+                </span>
                 <span className="tag-bottom">TAKE A LITTLE LOOK</span>
               </button>
               <div className="home-panel-caption">

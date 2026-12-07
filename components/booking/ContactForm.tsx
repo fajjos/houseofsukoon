@@ -71,7 +71,7 @@ export default function ContactForm() {
       <label>
         A home in mind?
         <select name="property">
-          <option>Help me find my Sukoon</option>
+          <option>Help me choose a home</option>
           {properties.map((p) => (
             <option key={p.id}>{p.name}</option>
           ))}

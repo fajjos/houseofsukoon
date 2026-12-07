@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Wordmark from "@/components/ui/Wordmark";
 import BrassKey from "@/components/ui/BrassKey";
+import LightSwitch from "@/components/ui/LightSwitch";
 export { default as Logo } from "@/components/ui/Wordmark";
 const links = [
   ["Our homes", "/#homes"],
@@ -65,7 +66,7 @@ export default function Navigation() {
         </div>
         <Link className="nav-cta" href="/#homes" onClick={() => setOpen(false)}>
           <BrassKey />
-          <span className="cta-desktop">Find your Sukoon</span>
+          <span className="cta-desktop">Find a stay</span>
           <span className="cta-mobile">Find a stay</span>
         </Link>
         <button
@@ -79,6 +80,7 @@ export default function Navigation() {
           <span>{open ? "Close" : "Menu"}</span>
           <i aria-hidden="true" />
         </button>
+        <LightSwitch />
       </nav>
       <AnimatePresence>
         {open && (
@@ -100,7 +102,7 @@ export default function Navigation() {
             ))}
             <Link href="/#homes" onClick={() => setOpen(false)}>
               <BrassKey />
-              Find your Sukoon
+              Find a stay
             </Link>
             <p>Lucknow, India · A little closer to home.</p>
           </motion.div>

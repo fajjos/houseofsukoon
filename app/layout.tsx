@@ -3,6 +3,7 @@ import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/sections/Footer";
 import { brand } from "@/lib/config";
 import "./globals.css";
+import "./atmosphere.css";
 import localFont from "next/font/local";
 import { RouteTransitionObserver } from "@/components/animations/RouteTransitions";
 const editorial = localFont({
@@ -79,9 +80,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${editorial.variable} ${body.variable} ${urdu.variable}`}
     >
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('sukoon-lighting')==='evening')document.documentElement.dataset.theme='evening'}catch{}`,
+          }}
+        />
         <RouteTransitionObserver />
         <script
           type="application/ld+json"

@@ -33,16 +33,7 @@ export default function Home() {
               <br />A few nights away. A little longer in Lucknow.
               <br />A place that soon feels familiar.
             </p>
-            <div className="sukoon-definition">
-              <span lang="ur" dir="rtl">
-                سکون
-              </span>
-              <span>
-                su·koon <i>noun</i>
-                <br />
-                the quiet feeling of being at ease.
-              </span>
-            </div>
+            <p className="annotation">A quieter kind of everyday.</p>
           </div>
           <figure className="threshold-photo" data-window>
             <Image
@@ -121,9 +112,17 @@ export default function Home() {
         </section>
         <section id="about" className="story-section page-gutter">
           <span className="chapter">A HOMEGROWN IDEA · LUCKNOW</span>
-          <div className="story-word" lang="ur" dir="rtl" aria-hidden="true">
-            سکون
-          </div>
+          <figure className="story-portrait" data-window>
+            <Image
+              src="/images/room-study.jpg"
+              alt="Open wooden doors and warm afternoon light. Illustrative architectural photography."
+              fill
+              sizes="(max-width:800px) 70vw, 32vw"
+            />
+            <figcaption className="annotation">
+              Room for a slower day.
+            </figcaption>
+          </figure>
           <div className="story-copy">
             <h2>
               Somewhere between
@@ -163,7 +162,7 @@ export default function Home() {
             <p>
               Tell us what brings you to Lucknow.
               <br />
-              We’ll help you find a little Sukoon.
+              We’ll help you find your home here.
             </p>
             {brand.email && (
               <a href={`mailto:${brand.email}`} className="text-link">

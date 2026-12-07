@@ -170,7 +170,7 @@ export default function Entrance() {
       <div className="entrance-architecture">
         <div className="entrance-wall wall-left">
           <span className="house-number">
-            House of Sukoon
+            Come on in.
             <br />
             <small>Lucknow, with love.</small>
           </span>
@@ -303,7 +303,7 @@ export default function Entrance() {
         </div>
       </div>
       <div className="entrance-top entrance-marginalia">
-        <span>HOUSE OF SUKOON · LUCKNOW</span>
+        <span>A QUIET ADDRESS · LUCKNOW</span>
         <button onClick={() => enter(true)}>
           Skip entrance <span>↗</span>
         </button>

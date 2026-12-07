@@ -1,0 +1,306 @@
+/* Daylight and lamplight share the same warm material palette. */
+:root {
+  --parchment: #f4eddd;
+  --ivory: #f4eddd;
+  --butter: #eadbb1;
+  --surface: #e8dfc9;
+  --muted-ink: #626757;
+}
+html[data-theme="evening"] {
+  color-scheme: dark;
+  --parchment: #252b25;
+  --ivory: #252b25;
+  --butter: #3c3e2d;
+  --sage: #343e32;
+  --olive: #b3bd9d;
+  --moss: #e9dcba;
+  --forest: #e9dcba;
+  --brown: #e1d4bd;
+  --terra: #d9ae88;
+  --line: #e1d4bd35;
+  --surface: #31372d;
+  --muted-ink: #bebfa7;
+}
+body {
+  transition:
+    background-color 0.35s,
+    color 0.35s;
+}
+.tour-status,
+.fine {
+  color: var(--muted-ink);
+}
+.arrival-index {
+  font-size: 10px;
+  color: var(--muted-ink);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.arrival-index strong {
+  font: 400 23px/1 var(--serif);
+  color: var(--moss);
+  letter-spacing: 0;
+}
+.home-number {
+  display: block;
+  min-width: 25px;
+  font-size: 23px;
+  line-height: 1.2;
+}
+.collection-controls > span {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tag-home {
+  display: block;
+  font: italic 15px/1.3 var(--serif);
+}
+.tag-number {
+  margin-bottom: 8px;
+}
+.key-tag {
+  padding-top: 25px;
+}
+.story-portrait {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  width: 85%;
+  height: 390px;
+  justify-self: center;
+  border: 8px solid var(--parchment);
+  box-shadow: 2px 6px 12px #42352114;
+  transform: perspective(1100px) rotateY(4deg) rotateZ(-2deg);
+}
+.story-portrait figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 14px;
+  background: var(--parchment);
+  color: var(--brown);
+  padding: 6px 12px;
+  font-size: 14px;
+}
+.story-postcard {
+  margin-top: -35px;
+  position: relative;
+}
+.arrival-window,
+.home-panel-photo,
+.tour-image {
+  box-shadow:
+    inset 0 0 0 1px #554b4012,
+    0 3px 8px #554b400b;
+}
+.arrival-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 28px #43351e1c;
+  border: 1px solid #f4eddd22;
+}
+.light-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--brown);
+  min-width: 48px;
+  padding: 0;
+}
+.switch-plate {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 38px;
+  border-radius: 3px;
+  border: 1px solid #b8ac8e;
+  background: linear-gradient(115deg, #eee2c5, #d7c8a5);
+  box-shadow:
+    1px 3px 5px #30291e24,
+    inset 1px 1px 0 #fff4d6;
+  perspective: 150px;
+}
+.switch-rocker {
+  position: relative;
+  width: 17px;
+  height: 25px;
+  border-radius: 2px;
+  background: linear-gradient(#eee5cc, #cbbb94);
+  border: 1px solid #a99a78;
+  box-shadow: 0 3px 2px #554b4040;
+  transform: rotateX(-18deg);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.switch-rocker i {
+  position: absolute;
+  width: 7px;
+  height: 2px;
+  background: #9a6c32;
+  top: 7px;
+  left: 4px;
+  box-shadow: 0 0 4px #e6b059;
+}
+.light-switch[aria-checked="true"] .switch-rocker {
+  transform: rotateX(18deg);
+  box-shadow: 0 -2px 2px #554b4040;
+}
+.light-switch[aria-checked="true"] .switch-rocker i {
+  background: #b9b09a;
+  box-shadow: none;
+}
+.switch-label {
+  font-size: 8px;
+  line-height: 1.3;
+  background: var(--parchment);
+  padding: 2px 4px;
+}
+html[data-arrival="waiting"] .light-switch {
+  visibility: hidden;
+}
+html[data-theme="evening"] .nav-scrolled,
+html[data-theme="evening"] .nav-inner,
+html[data-theme="evening"] .mobile-menu,
+html[data-theme="evening"] .location-postcard,
+html[data-theme="evening"] .guide-facts,
+html[data-theme="evening"] .booking-sticky {
+  background: var(--surface);
+}
+html[data-theme="evening"] .booking-notice {
+  background: var(--surface);
+}
+html[data-theme="evening"] .house-guide {
+  background: var(--parchment);
+}
+.lightbox {
+  color: #f4eddd;
+}
+html[data-theme="evening"] .story-section,
+html[data-theme="evening"] .guide-neighbourhood {
+  background: var(--parchment);
+}
+html[data-theme="evening"] .home-collection {
+  background: linear-gradient(
+    180deg,
+    var(--parchment),
+    #30382b 50%,
+    var(--parchment)
+  );
+}
+html[data-theme="evening"] .home-status,
+html[data-theme="evening"] .tour-status,
+html[data-theme="evening"] .room-tabs button,
+html[data-theme="evening"] .tour-demo,
+html[data-theme="evening"] .form-heading > span:last-child,
+html[data-theme="evening"] .mobile-menu p,
+html[data-theme="evening"] .mobile-menu > a small,
+html[data-theme="evening"] .guide-demo {
+  color: var(--muted-ink);
+}
+html[data-theme="evening"] .home-number,
+html[data-theme="evening"] .room-tabs button > span,
+html[data-theme="evening"] .ritual-tea figcaption > span {
+  color: #d9ae88;
+}
+html[data-theme="evening"] input::placeholder,
+html[data-theme="evening"] textarea::placeholder {
+  color: #b0b39e;
+}
+html[data-theme="evening"] select option {
+  background: var(--surface);
+}
+html[data-theme="evening"] footer {
+  background: #1b241e;
+  color: #e9ddc7;
+}
+html[data-theme="evening"] footer h2,
+html[data-theme="evening"] .wordmark--footer {
+  color: #e9ddc7;
+}
+/* The entrance retains its painted sage and brass materials in either theme. */
+html[data-theme="evening"] .entrance {
+  --moss: #374638;
+  --brown: #554b40;
+  --parchment: #f4eddd;
+}
+@media (max-width: 800px) {
+  .navigation {
+    gap: 12px;
+  }
+  .navigation > .nav-cta {
+    display: none;
+  }
+  .story-section {
+    grid-template-columns: 1fr;
+  }
+  .arrival-index {
+    font-size: 9px;
+    bottom: 13px;
+  }
+  .arrival-index strong {
+    font-size: 22px;
+  }
+  .home-number {
+    display: block;
+    font-size: 22px;
+  }
+  .story-portrait {
+    grid-column: 1/-1;
+    grid-row: auto;
+    height: 320px;
+    width: 78%;
+    margin: 15px 0 28px;
+  }
+  .story-copy {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .story-postcard {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 24px;
+  }
+  .light-switch {
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 48px;
+  }
+  .switch-plate {
+    width: 28px;
+    height: 34px;
+  }
+  .switch-rocker {
+    width: 17px;
+    height: 24px;
+  }
+  .switch-rocker i {
+    left: 4px;
+  }
+  .switch-label {
+    font-size: 8px;
+  }
+  .entrance-bottom > span:first-child {
+    display: block;
+    font-size: 9px;
+    max-width: 70px;
+  }
+  .entrance-bottom {
+    gap: 12px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .entrance-bottom > span:first-child {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .switch-rocker {
+    transition: none;
+  }
+}

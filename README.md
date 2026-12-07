@@ -93,6 +93,7 @@ npm run test:visual
 npm run test:interactions
 npm run test:a11y
 npm run test:mobile
+npm run test:lighting
 ```
 
 Set `TEST_ORIGIN` to your running server if it is not `http://localhost:3000`. On PowerShell: `$env:TEST_ORIGIN='http://localhost:3001'`.
@@ -102,3 +103,9 @@ The visual script captures entrance, homepage, collection, tour, lifestyle, stor
 The mobile reliability suite covers touch viewports from 320px to 844px, including landscape and rotation, in Chromium and WebKit. It checks entry, navigation, enquiry validation, gallery controls, scroll restoration and horizontal overflow. A constrained Chromium scenario also checks 4× CPU throttling, a slower network, blocked session storage and the legacy dialog fallback. Mobile uses native scrolling without pinned tours or scroll-linked masking. Overlays use shared fixed-body scroll locking for iOS webviews; gallery gestures distinguish horizontal swipes from vertical and multi-touch gestures. Display cutouts, browser chrome and short landscape screens have dedicated CSS handling. Browser zoom remains available.
 
 These are browser-engine and viewport tests, not physical iOS Safari, Android or Instagram app tests. No Lighthouse score or real-device frame-rate claim is made. Before launch, check those browsers on actual devices, replace demonstration data, and test a real configured WhatsApp enquiry.
+
+## Lighting and mobile motion
+
+The small wall switch in the navigation changes between warm daylight and an evening palette. The choice persists locally, with a pre-hydration theme bootstrap to avoid a light flash on repeat visits. It works without storage access too. Theme colours and tactile frame/switch styling live in `app/atmosphere.css`; no photographs are represented as genuine night-time views. Wordmarks are reserved for the entrance, navigation and footer.
+
+Touch devices get short, once-only perspective reveals and a small transform-based hero depth effect, with native scrolling and no pinned tour. Reduced-motion preferences disable these effects. `test:lighting` checks mobile animation activation/cleanup, chapter visibility, theme switching/persistence, overflow and automated day/evening accessibility across Chromium and WebKit. Screenshots are saved under `artifacts/visual/lighting/`.

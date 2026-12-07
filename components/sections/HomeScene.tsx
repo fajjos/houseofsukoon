@@ -47,14 +47,6 @@ export default function HomeScene() {
         <span className="photo-credit">
           A study in feeling at home · illustrative photography
         </span>
-        <span
-          className="arrival-initial"
-          lang="ur"
-          dir="rtl"
-          aria-hidden="true"
-        >
-          سکون
-        </span>
       </div>
       <div className="arrival-caption">
         <h1 id="arrival-heading">You’re home.</h1>
@@ -67,7 +59,9 @@ export default function HomeScene() {
           There’s more inside <span>↓</span>
         </a>
       </div>
-      <span className="arrival-index">01 / ARRIVAL · LUCKNOW, INDIA</span>
+      <span className="arrival-index">
+        <strong>01</strong> / ARRIVAL · LUCKNOW, INDIA
+      </span>
     </section>
   );
 }

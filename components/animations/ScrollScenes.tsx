@@ -36,9 +36,8 @@ export default function ScrollScenes() {
             once: true,
           },
         });
-        gsap.from(".story-word", {
-          opacity: 0.3,
-          x: -18,
+        gsap.from(".story-portrait", {
+          y: 20,
           scrollTrigger: {
             trigger: ".story-section",
             start: "top 85%",
@@ -48,11 +47,50 @@ export default function ScrollScenes() {
         });
       },
     );
+    mm.add(
+      "(prefers-reduced-motion: no-preference) and (pointer: coarse)",
+      () => {
+        // Short transform-only reveals retain depth without scroll pinning or
+        // repainting a large image mask on every touch-scroll frame.
+        gsap.utils
+          .toArray<HTMLElement>("[data-window], .ritual-tea, .story-postcard")
+          .forEach((el) => {
+            gsap.from(el, {
+              y: 22,
+              rotationX: 2,
+              transformPerspective: 900,
+              duration: 0.7,
+              ease: "power2.out",
+              scrollTrigger: { trigger: el, start: "top 96%", once: true },
+              clearProps: "transform",
+            });
+          });
+        gsap.fromTo(
+          ".arrival-window img",
+          { scale: 1.045, yPercent: -1 },
+          {
+            scale: 1.045,
+            yPercent: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".arrival-scene",
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.4,
+            },
+          },
+        );
+      },
+    );
+    let alive = true;
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("sukoon:entered", refresh);
-    document.fonts.ready.then(refresh);
+    document.fonts.ready.then(() => {
+      if (alive) refresh();
+    });
     return () => {
       mm.revert();
+      alive = false;
       window.removeEventListener("sukoon:entered", refresh);
     };
   }, []);
